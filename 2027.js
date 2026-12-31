@@ -1,37 +1,36 @@
-"use strict";
+import { tickets, ticketLabel, deadline } from "./tickets2027.js";
 (() => {
   const form = document.getElementById("order2027"),
     fields = document.getElementById("fields2027"),
     ticket = document.getElementById("ticket2027"),
-    quantity = document.getElementById("quantity2027"),
     message = document.getElementById("message2027");
-  const deadline = Date.parse("2026-10-13T00:00:00+02:00");
+  const currency = new Intl.NumberFormat("pl-PL", { style: "currency", currency: "PLN" });
+  const cards = document.querySelector(".cards2027");
+  for (const [code, t] of Object.entries(tickets)) {
+    const price = (t.unit / 100).toLocaleString("pl-PL");
+    ticket.add(new Option(ticketLabel(t) + " · " + price + " zł", code));
+    const card = document.createElement("article");
+    card.className = "card2027" + (code === "biznesplus" ? " featured2027" : "");
+    card.innerHTML = `<span class="tag2027">${t.date}</span>
+      <h3>${t.name}</h3>
+      ${t.extra ? "<p>" + t.extra + "</p>" : ""}
+      <p class="price2027">${price} <span>zł / osoba</span></p>
+      <button type="button" class="action2027 choose2027" data-ticket="${code}"
+        aria-label="Wybierz bilet: ${ticketLabel(t)}">Wybierz bilet →</button>`;
+    cards.append(card);
+  }
   let busy = false,
     closed = false;
   function tick() {
-    const ms = Math.max(0, deadline - Date.now()),
-      s = Math.floor(ms / 1000),
-      ended = closed || ms === 0;
+    const ended = closed || Date.now() >= deadline;
     fields.disabled = busy || ended;
     document
       .querySelectorAll(".choose2027")
       .forEach((b) => (b.disabled = busy || ended));
-    document.getElementById("countdown").textContent = ended
-      ? "Sprzedaż zakończona"
-      : `${Math.floor(s / 86400)} dni · ${Math.floor(s / 3600) % 24} godz · ${Math.floor(s / 60) % 60} min · ${s % 60} sek`;
-    document.getElementById("sale-status").textContent = ended
-      ? "Zakup został wyłączony."
-      : "";
+    if (ended) document.getElementById("sale-status").textContent = "Sprzedaż zakończona.";
   }
   function total() {
-    const q = Number(quantity.value);
-    document.getElementById("total2027").textContent =
-      Number.isInteger(q) && q >= 1 && q <= 20
-        ? new Intl.NumberFormat("pl-PL", {
-            style: "currency",
-            currency: "PLN",
-          }).format(q * (ticket.value === "obra2027nocleg" ? 790 : 490))
-        : "—";
+    document.getElementById("total2027").textContent = currency.format(tickets[ticket.value].unit / 100);
   }
   document.querySelectorAll(".choose2027").forEach((b) =>
     b.addEventListener("click", () => {
@@ -41,7 +40,6 @@
     }),
   );
   ticket.addEventListener("change", total);
-  quantity.addEventListener("input", total);
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
     if (busy || closed || Date.now() >= deadline) {

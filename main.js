@@ -206,18 +206,6 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!isDay1) banquetCheckbox.checked = false;
 
     const wantsBanquet = isDay1 && banquetCheckbox.checked;
-    const effectiveDay = day || "9x";
-
-    let ticketType;
-    if (effectiveDay === "9x" && wantsBanquet) {
-      ticketType = "jednodniowy9xbankiet";
-    } else if (effectiveDay === "9x") {
-      ticketType = "jednodniowy9x";
-    } else {
-      ticketType = "jednodniowy10x";
-    }
-
-    buyBtn.setAttribute("href", "buy_form.html?ticket=" + ticketType);
     addonLine.style.display = wantsBanquet ? "block" : "none";
   }
 

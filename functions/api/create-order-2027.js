@@ -1,3 +1,5 @@
+import { tickets, ticketLabel, deadline } from "../../tickets2027.js";
+
 async function sha256Hex(input) {
   const data = new TextEncoder().encode(input);
   const digest = await crypto.subtle.digest("SHA-256", data);
@@ -57,7 +59,6 @@ export async function onRequestPost({ request, env }) {
       .toUpperCase() !== "PLN"
   )
     return json({ error: "Ta oferta wymaga waluty PLN." }, 500);
-  const deadline = Date.parse("2026-10-13T00:00:00+02:00");
   if (Date.now() >= deadline)
     return json({ error: "Sprzedaż zakończona." }, 410);
   let input;
@@ -93,18 +94,6 @@ export async function onRequestPost({ request, env }) {
     return json({ error: "Zaakceptuj regulamin i politykę prywatności." }, 400);
   if (normalizeText(input?.promoCode, 50))
     return json({ error: "Oferta nie obsługuje kodów rabatowych." }, 400);
-  const tickets = {
-    obra2027nocleg: {
-      dbName: "Obra 2027 – pełny bilet z noclegiem (pokój jednoosobowy)",
-      autopayName: "Obra 2027 pelny z noclegiem 1 os",
-      unit: 79000,
-    },
-    obra2027bez: {
-      dbName: "Obra 2027 – pełny bilet bez noclegu",
-      autopayName: "Obra 2027 pelny bez noclegu",
-      unit: 49000,
-    },
-  };
   const t = Object.hasOwn(tickets, ticketType) ? tickets[ticketType] : null;
   if (!t) return json({ error: "Nieprawidłowy wariant biletu." }, 400);
   const unitPrice = t.unit,
@@ -117,7 +106,7 @@ export async function onRequestPost({ request, env }) {
     OrderID: extOrderId,
     Amount: amountForAutopay,
     Description: sanitizeAutopayDescription(
-      `Bilet konferencyjny - ${t.autopayName}`,
+      `Obra 2027 ${ticketLabel(t)}`,
     ),
     Currency: String(env.AUTOPAY_CURRENCY || "PLN").trim(),
     CustomerEmail: email,
@@ -163,31 +152,19 @@ export async function onRequestPost({ request, env }) {
       city,
       postalCode,
       ticketType,
-      t.dbName,
+      "Obra 2027 – " + ticketLabel(t),
       qty,
       unitPrice,
       totalAmount,
       Math.floor(deadline / 1000),
     ];
-    let sql = `INSERT INTO preorders2027 (ext_order_id,full_name,email,phone,street,city,postal_code,ticket_code,ticket_type,quantity,unit_price,total_amount)
+    const sql = `INSERT INTO preorders2027 (ext_order_id,full_name,email,phone,street,city,postal_code,ticket_code,ticket_type,quantity,unit_price,total_amount)
       SELECT ?,?,?,?,?,?,?,?,?,?,?,? WHERE unixepoch('now') < ?`;
-    if (ticketType === "obra2027nocleg") {
-      sql += ` AND (SELECT COALESCE(SUM(quantity),0) FROM preorders2027 WHERE ticket_code='obra2027nocleg') + ? <= 50`;
-      args.push(qty);
-    }
     const result = await env.DB.prepare(sql)
       .bind(...args)
       .run();
     if (Number(result.meta?.changes) !== 1)
-      return json(
-        {
-          error:
-            Date.now() >= deadline
-              ? "Sprzedaż zakończona."
-              : "Brak wystarczającej liczby miejsc z noclegiem.",
-        },
-        Date.now() >= deadline ? 410 : 409,
-      );
+      return json({ error: "Sprzedaż zakończona." }, 410);
   } catch (error) {
     console.error("PREORDER2027_INSERT", String(error));
     return json({ error: "Nie udało się zapisać zamówienia." }, 500);
