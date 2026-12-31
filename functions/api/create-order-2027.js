@@ -1,4 +1,5 @@
-import { tickets, ticketLabel, deadline } from "../../tickets2027.js";
+import catalog from "../../tickets2027.js";
+const { tickets, ticketLabel, deadline } = catalog;
 
 async function sha256Hex(input) {
   const data = new TextEncoder().encode(input);

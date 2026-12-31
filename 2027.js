@@ -1,44 +1,53 @@
-import { tickets, ticketLabel, deadline } from "./tickets2027.js";
+"use strict";
 (() => {
-  const form = document.getElementById("order2027"),
-    fields = document.getElementById("fields2027"),
-    ticket = document.getElementById("ticket2027"),
-    message = document.getElementById("message2027");
   const currency = new Intl.NumberFormat("pl-PL", { style: "currency", currency: "PLN" });
-  const cards = document.querySelector(".cards2027");
-  for (const [code, t] of Object.entries(tickets)) {
-    const price = (t.unit / 100).toLocaleString("pl-PL");
-    ticket.add(new Option(ticketLabel(t) + " · " + price + " zł", code));
-    const card = document.createElement("article");
-    card.className = "card2027" + (code === "biznesplus" ? " featured2027" : "");
-    card.innerHTML = `<span class="tag2027">${t.date}</span>
-      <h3>${t.name}</h3>
-      ${t.extra ? "<p>" + t.extra + "</p>" : ""}
-      <p class="price2027">${price} <span>zł / osoba</span></p>
-      <button type="button" class="action2027 choose2027" data-ticket="${code}"
-        aria-label="Wybierz bilet: ${ticketLabel(t)}">Wybierz bilet →</button>`;
-    cards.append(card);
+  const form = document.getElementById("buy");
+  if (!form) {
+    const cards = document.querySelectorAll(".cards2027 form");
+    for (const card of cards) {
+      const choice = card.elements.ticket;
+      function updatePrice() {
+        card.querySelector("output").value = (tickets[choice.value].unit / 100).toLocaleString("pl-PL");
+      }
+      choice.addEventListener("change", updatePrice);
+      updatePrice();
+    }
+    function checkSale() {
+      if (Date.now() < deadline) return;
+      document.getElementById("sale-status").textContent = "Sprzedaż zakończona.";
+      for (const card of cards) card.querySelector("button").disabled = true;
+    }
+    checkSale();
+    setInterval(checkSale, 1000);
+    return;
   }
+
+  const fields = document.getElementById("fields2027");
+  const ticket = document.getElementById("ticketType");
+  const message = document.getElementById("msg");
+  function populateTickets() {
+    const selected = ticket.value || new URLSearchParams(location.search).get("ticket");
+    ticket.replaceChildren();
+    for (const [code, tkt] of Object.entries(tickets)) {
+      const name = document.documentElement.lang === "en"
+        ? t("opt-" + code) : ticketLabel(tkt);
+      ticket.add(new Option(name + " · " + currency.format(tkt.unit / 100), code));
+    }
+    if (selected && Object.hasOwn(tickets, selected)) ticket.value = selected;
+    total();
+  }
+  document.addEventListener("ticket-language", populateTickets);
+  populateTickets();
   let busy = false,
     closed = false;
   function tick() {
     const ended = closed || Date.now() >= deadline;
     fields.disabled = busy || ended;
-    document
-      .querySelectorAll(".choose2027")
-      .forEach((b) => (b.disabled = busy || ended));
-    if (ended) document.getElementById("sale-status").textContent = "Sprzedaż zakończona.";
+    if (ended) message.textContent = "Sprzedaż zakończona.";
   }
   function total() {
-    document.getElementById("total2027").textContent = currency.format(tickets[ticket.value].unit / 100);
+    document.getElementById("orderTotal").textContent = currency.format(tickets[ticket.value].unit / 100);
   }
-  document.querySelectorAll(".choose2027").forEach((b) =>
-    b.addEventListener("click", () => {
-      ticket.value = b.dataset.ticket;
-      total();
-      document.getElementById("zakup").scrollIntoView({ behavior: "smooth" });
-    }),
-  );
   ticket.addEventListener("change", total);
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
@@ -47,6 +56,10 @@ import { tickets, ticketLabel, deadline } from "./tickets2027.js";
       return;
     }
     if (!form.reportValidity()) return;
+    if (location.protocol === "file:") {
+      message.textContent = "Płatność wymaga otwarcia strony na serwerze.";
+      return;
+    }
     const payload = Object.fromEntries(new FormData(form).entries());
     payload.quantity = Number(payload.quantity);
     payload.consent = true;

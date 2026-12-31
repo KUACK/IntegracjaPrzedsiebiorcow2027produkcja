@@ -44,93 +44,73 @@
         <p class="eyebrow2027">Obra · 15–16 października 2027</p>
         <h2>Wybierz bilet</h2>
         <p id="sale-status">Sprzedaż trwa do 14 października 2027 do godz. 23:59 czasu polskiego.</p>
-        <div class="cards2027"></div>
-        <p class="note2027">Ceny za osobę, bez noclegu. Bankiet odbędzie się w piątek, 15 października.</p>
-      </section>
-      <section id="zakup" class="wrap2027 section2027">
-        <div class="checkout2027">
-          <h2>Kup bilet na edycję 2027</h2>
-
-          <p>W jednym zamówieniu kupisz jeden bilet. Po płatności otrzymasz e-mailem potwierdzenie, a sam bilet wyślemy później.</p>
-          <noscript>Włącz JavaScript, aby wybrać i kupić bilet.</noscript>
-          <form id="order2027">
-            <fieldset id="fields2027" disabled>
-              <div class="grid2027">
-                <label
-                  >Imię i nazwisko<input
-                    name="fullName"
-                    type="text"
-                    autocomplete="name"
-                    maxlength="120"
-                    required
-                /></label>
-                <label
-                  >E-mail<input
-                    name="email"
-                    type="email"
-                    autocomplete="email"
-                    maxlength="255"
-                    required
-                /></label>
-                <label
-                  >Numer telefonu<input
-                    name="phone"
-                    type="tel"
-                    autocomplete="tel"
-                    maxlength="40"
-                    required
-                /></label>
-                <label
-                  >Ulica i numer<input
-                    name="street"
-                    type="text"
-                    autocomplete="street-address"
-                    maxlength="120"
-                    required
-                /></label>
-                <label
-                  >Miasto<input
-                    name="city"
-                    type="text"
-                    autocomplete="address-level2"
-                    maxlength="80"
-                    required
-                /></label>
-                <label
-                  >Kod pocztowy<input
-                    name="postalCode"
-                    type="text"
-                    autocomplete="postal-code"
-                    maxlength="20"
-                    required
-                /></label>
-                <label class="variant2027">Wariant biletu
-                  <select name="ticketType" id="ticket2027" required></select>
-                </label>
-                <input type="hidden" name="quantity" value="1" />
-              </div>
-              <p class="total2027">Razem: <output id="total2027"></output></p>
-              <label class="consent2027"
-                ><input name="consent" type="checkbox" required /><span
-                  >Zapoznałem się i akceptuję
-                  <a href="/regulamin.html" target="_blank" rel="noopener"
-                    >Regulamin</a
-                  >
-                  oraz
-                  <a
-                    href="/polityka-prywatnosci.html"
-                    target="_blank"
-                    rel="noopener"
-                    >Politykę prywatności</a
-                  >.</span
-                ></label
-              ><button id="pay2027" class="action2027" type="submit">
-                Przejdź do płatności Autopay
-              </button>
-            </fieldset>
-            <p id="message2027" role="status" aria-live="polite"></p>
-          </form>
+        <div class="cards2027">
+          <article class="card2027">
+            <span class="tag2027">1 dzień</span>
+            <h3>Bilet jednodniowy</h3>
+            <p>Wybierz piątek lub sobotę. W piątek możesz też zostać na wieczornym bankiecie.</p>
+            <ul>
+              <li>Wystąpienia i spotkania w wybranym dniu</li>
+              <li>Obiad, przerwy kawowe i materiały konferencyjne</li>
+            </ul>
+            <form action="buy_form.html" method="get">
+              <label>Wybierz dzień
+                <select name="ticket">
+                  <option value="jednodniowy15x">Piątek, 15 października</option>
+                  <option value="jednodniowy15xbankiet">Piątek + bankiet (+197 zł)</option>
+                  <option value="jednodniowy16x">Sobota, 16 października</option>
+                </select>
+              </label>
+              <p class="price2027"><output></output> <span>zł / osoba</span></p>
+              <button class="action2027" type="submit">Zapisz się</button>
+            </form>
+          </article>
+          <article class="card2027 featured2027">
+            <span class="tag2027">15–16 października</span>
+            <h3>Bilet dwudniowy</h3>
+            <p>Weź udział w pełnym programie konferencji i poznaj przedsiębiorców z różnych branż.</p>
+            <ul>
+              <li>Wszystkie wystąpienia w piątek i sobotę</li>
+              <li>Obiady, przerwy kawowe i materiały konferencyjne</li>
+              <li>Bez udziału w bankiecie</li>
+            </ul>
+            <form action="buy_form.html" method="get">
+              <input type="hidden" name="ticket" value="biznesplus" />
+              <p class="price2027"><output></output> <span>zł / osoba</span></p>
+              <button class="action2027" type="submit">Zapisz się</button>
+            </form>
+          </article>
+          <article class="card2027">
+            <span class="tag2027">15–16 października</span>
+            <h3>Premium + Bankiet</h3>
+            <p>Po piątkowych wystąpieniach kontynuuj rozmowy z uczestnikami i gośćmi przy wspólnym stole.</p>
+            <ul>
+              <li>Wszystko, co obejmuje bilet dwudniowy</li>
+              <li>Udział w piątkowym bankiecie</li>
+              <li>Dodatkowe materiały dla uczestników Premium</li>
+            </ul>
+            <form action="buy_form.html" method="get">
+              <input type="hidden" name="ticket" value="vipbankiet" />
+              <p class="price2027"><output></output> <span>zł / osoba</span></p>
+              <button class="action2027" type="submit">Zapisz się</button>
+            </form>
+          </article>
+          <article class="card2027">
+            <span class="tag2027">15–16 października</span>
+            <h3>Premium Plus</h3>
+            <p>Przedstaw swoją firmę uczestnikom konferencji. Opowiedz, co robisz i z kim chcesz współpracować.</p>
+            <ul>
+              <li>Pełny pakiet Premium z bankietem</li>
+              <li>Prezentacja firmy podczas konferencji</li>
+            </ul>
+            <form action="buy_form.html" method="get">
+              <input type="hidden" name="ticket" value="vip" />
+              <p class="price2027"><output></output> <span>zł / osoba</span></p>
+              <button class="action2027" type="submit">Zapisz się</button>
+            </form>
+          </article>
         </div>
+        <p class="note2027">Ceny za osobę, bez noclegu. Bankiet odbędzie się w piątek, 15 października.</p>
       </section>
     </main>
     <footer class="site-footer">
@@ -265,6 +245,7 @@
         </div>
       </div>
     </footer>
-    <script src="2027.js" type="module"></script>
+    <script src="tickets2027.js" defer></script>
+    <script src="2027.js" defer></script>
   </body>
 </html>

@@ -406,3 +406,7 @@ h3 {
 .iti__search-input::placeholder {
   color: #666 !important;
 }
+
+#fields2027 { min-width: 0; border: 0; padding: 0; margin: 0; }
+#ticketType { margin-bottom: 20px; }
+#buy #msg { color: white; }
