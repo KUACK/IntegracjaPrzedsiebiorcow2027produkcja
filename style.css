@@ -1,0 +1,2444 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --primary: #ef9d4d;
+  --secondary: #305275;
+  --accent: #e36955;
+  --white: #ffffff;
+  --light-bg: #f5f5f5;
+  --text-dark: #333333;
+  --text-light: #666666;
+  --border: #eeeeee;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family:
+    "Inter",
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    Roboto,
+    "Helvetica Neue",
+    sans-serif;
+  background-color: var(--light-bg);
+  color: var(--text-dark);
+  line-height: 1.6;
+}
+
+/* ========================
+   ANIMACJE WEJŚCIA (Scroll)
+   ======================== */
+.fade-in {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 0.55s ease,
+    transform 0.55s ease;
+}
+
+.fade-in.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.fade-in-left {
+  opacity: 0;
+  transform: translateX(-32px);
+  transition:
+    opacity 0.6s ease,
+    transform 0.6s ease;
+}
+
+.fade-in-left.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.fade-in-right {
+  opacity: 0;
+  transform: translateX(32px);
+  transition:
+    opacity 0.6s ease,
+    transform 0.6s ease;
+}
+
+.fade-in-right.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* ========================
+   PROMO BAR
+   ======================== */
+.promo-bar {
+  background: var(--accent);
+  color: var(--white);
+  padding: 5px 10px;
+  text-align: center;
+  font-weight: 600;
+  font-size: 28px;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Animacja pulsowania na promobar */
+@keyframes promo-pulse {
+  0%,
+  100% {
+    background: var(--accent);
+  }
+  50% {
+    background: #d4513e;
+  }
+}
+
+.promo-bar {
+  animation: promo-pulse 4s ease-in-out infinite;
+}
+
+.promo-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.promo-text {
+  flex: 1;
+  min-width: 250px;
+  font-size: 16px;
+  line-height: 1.6;
+  font-weight: 700;
+}
+
+.timer {
+  font-size: 20px;
+  font-weight: 700;
+}
+
+/* ========================
+   LOGO
+   ======================== */
+.logo img {
+  margin: 0 auto;
+  transition:
+    transform 0.3s ease,
+    opacity 0.3s ease;
+  height: 82px;
+}
+
+.logo:hover img {
+  transform: scale(1.05);
+  opacity: 0.85;
+}
+
+/* CONTAINER */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* ========================
+   HEADER
+   ======================== */
+.header {
+  background: var(--white);
+  padding: 20px 20px;
+  text-align: center;
+  border-bottom: 4px solid var(--primary);
+  transition: box-shadow 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: space-between; /* logo po lewej, nawigacja po prawej */
+  padding: 16px 400px;
+}
+
+.header:hover {
+  box-shadow: 0 4px 20px rgba(48, 82, 117, 0.08);
+}
+
+.header h1 {
+  font-size: 48px;
+  color: var(--secondary);
+  margin-bottom: 10px;
+  font-weight: 700;
+}
+
+.header p {
+  font-size: 18px;
+  color: var(--text-light);
+}
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.nav-btn {
+  display: inline-block;
+  padding: 10px 22px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 15px;
+  font-family: inherit;
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    background 0.25s ease,
+    color 0.2s ease;
+}
+
+/* Przycisk drugorzędny - "Harmonogram" */
+.nav-btn:not(.nav-btn--primary) {
+  color: var(--secondary);
+  background-color: transparent;
+  border: 1px solid var(--secondary);
+}
+
+.nav-btn:not(.nav-btn--primary):hover {
+  background-color: var(--secondary);
+  color: var(--white);
+  transform: translateY(-2px);
+}
+
+/* Przycisk główny "Zapisz się" - taki sam styl jak .btn-buy */
+.nav-btn--primary {
+  position: relative;
+  background: linear-gradient(135deg, var(--accent) 0%, #e88a3f 100%);
+  color: var(--white);
+  border: none;
+  overflow: hidden;
+}
+
+.nav-btn--primary::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(
+    120deg,
+    transparent,
+    rgba(255, 255, 255, 0.28),
+    transparent
+  );
+  transition: left 0.5s ease;
+}
+
+.nav-btn--primary:hover::after {
+  left: 150%;
+}
+
+.nav-btn--primary:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 28px rgba(227, 105, 85, 0.4);
+  background: linear-gradient(135deg, #d4513e 0%, var(--accent) 100%);
+  letter-spacing: 0.5px;
+}
+
+.nav-btn--primary:active {
+  transform: translateY(0);
+  box-shadow: 0 4px 12px rgba(227, 105, 85, 0.25);
+}
+/* ========================
+   SEKCJA PRELEGENCI
+   ======================== */
+.section {
+  padding: 60px 20px;
+  background: var(--light-bg);
+  border-radius: 8px;
+}
+
+.hero {
+  background-image: url("obrazy/hero5.jpg");
+  background-size: cover; /* zdjęcie wypełnia cały obszar */
+  background-position: center; /* wycentrowanie kadru */
+  background-repeat: no-repeat; /* bez powtarzania obrazka */
+  height: 84vh; /* na całą wysokość ekranu */
+  display: flex;
+  align-items: center; /* wycentrowanie treści w pionie */
+  justify-content: center; /* wycentrowanie treści w poziomie */
+  text-align: center;
+  color: white; /* kolor napisów widoczny na tle */
+  position: relative;
+}
+
+.section.hiro {
+  display: flex;
+  flex-direction: column;
+}
+
+.section-title {
+  text-align: center;
+  font-size: 36px;
+  color: var(--white);
+  margin-bottom: 15px;
+  font-weight: 700;
+}
+.section-title.harm {
+  color: var(--text-dark);
+}
+.section-subtitle {
+  text-align: center;
+  font-size: 14px;
+  color: var(--text-light);
+  margin-bottom: 40px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.speakers-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 120px;
+  max-width: 1200px;
+  margin: 40px auto;
+  justify-items: center;
+}
+
+/* Hover na kartach prelegentów */
+.speaker-card {
+  text-align: center;
+  transition: transform 0.35s ease;
+}
+
+.speaker-card:hover {
+  transform: translateY(-8px);
+}
+
+.speaker-avatar {
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  background-color: #d0d0d0;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 70px;
+  color: #999999;
+  border: 3px solid var(--primary);
+  position: relative;
+  transition:
+    border-color 0.3s ease,
+    box-shadow 0.3s ease,
+    transform 0.35s ease;
+}
+
+.speaker-card:hover .speaker-avatar {
+  border-color: #ffffff;
+  box-shadow:
+    0 0 0 5px rgba(239, 157, 77, 0.45),
+    0 16px 40px rgba(0, 0, 0, 0.25);
+  transform: scale(1.04);
+}
+
+.speaker-avatar.priest::after {
+  content: "⛪";
+  position: absolute;
+  font-size: 40px;
+  bottom: 0;
+  right: 0;
+}
+
+/* ========================
+   HARMONOGRAM
+   ======================== */
+.harmonogram {
+  overflow-x: clip;
+}
+
+/* full-width pasy */
+.schedule-stripe {
+  width: 100%;
+  padding: 64px 0;
+}
+.schedule-stripe.day-1 {
+  background: #ffffff;
+}
+.schedule-stripe.day-2 {
+  background: #fbf3ea;
+}
+
+/* nagłówki */
+.schedule-head {
+  text-align: center;
+  margin-bottom: 28px;
+}
+.schedule-head--compact {
+  margin-top: 8px;
+}
+.schedule-kicker {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #d07b4a;
+  text-transform: uppercase;
+}
+.schedule-main-date {
+  margin: 10px 0 0;
+  font-size: clamp(28px, 4vw, 44px);
+  line-height: 1.1;
+  font-weight: 800;
+  color: var(--secondary);
+}
+
+/* siatka kafli */
+.schedule-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 28px;
+  align-items: stretch;
+}
+
+/* kafel na cały rząd */
+.schedule-card--wide {
+  grid-column: 1 / -1;
+}
+
+/* siatka dnia 2: 4 kolumny */
+.schedule-grid--day2 {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+/* kafel harmonogramu — hover */
+.schedule-card {
+  background: #f6f1ea;
+  border: 1px solid rgba(31, 41, 55, 0.1);
+  border-radius: 14px;
+  padding: 15px;
+  text-align: center;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.06);
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    border-color 0.3s ease,
+    background 0.3s ease;
+  cursor: default;
+  display: flex; /* NOWOŚĆ */
+  flex-direction: column; /* NOWOŚĆ: godzina / tytuł / opis / miejsce, jeden pod drugim */
+}
+.blok-opis {
+  padding: 0px 15px 0px 15px;
+  color: #374151;
+  line-height: 1.6;
+  font-weight: 500;
+}
+.schedule-card:hover {
+  transform: translateY(-6px) scale(1.02);
+  box-shadow: 0 18px 40px rgba(48, 82, 117, 0.14);
+  border-color: rgba(208, 123, 74, 0.4);
+  background: #fff8f0;
+}
+
+.schedule-time {
+  font-size: 28px;
+  font-weight: 800;
+  color: #d07b4a;
+  margin-bottom: 8px;
+  transition: color 0.3s ease;
+}
+
+.schedule-card:hover .schedule-time {
+  color: var(--accent);
+}
+
+.schedule-title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 900;
+  letter-spacing: 0.02em;
+  color: var(--secondary);
+  text-transform: uppercase;
+}
+
+.schedule-desc {
+  color: #374151;
+  line-height: 1.6;
+  font-weight: 500;
+}
+
+/* siatka 2x3 wewnątrz bloków prelekcji */
+.prelekcje-grid-d2 {
+  display: grid;
+  grid-template-columns: repeat(1, 1fr);
+  grid-template-rows: repeat(1, 1fr);
+  gap: 5px;
+  margin-top: 18px;
+  padding: 0px 20px 20px 20px;
+  justify-items: center;
+  justify-content: flex-start;
+}
+.prelekcje-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-template-rows: repeat(1, 1fr);
+  gap: 5px;
+  margin-top: 18px;
+  padding: 0px 20px 20px 20px;
+  justify-items: center;
+}
+/* slot prelekcji — hover */
+.prelekcja-slot {
+  font-weight: 500;
+  background-color: var(--secondary);
+  color: var(--border);
+
+  border: 1px solid rgba(48, 82, 117, 0.25);
+  border-radius: 10px;
+  min-height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    background 0.25s ease,
+    border-color 0.25s ease,
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+  cursor: pointer;
+  justify-self: stretch;
+}
+.prelegent-opis {
+  text-decoration: none;
+}
+.prelegent-prelekcja {
+  font-size: 24px;
+  font-weight: 700;
+  color: rgb(208, 123, 74);
+}
+.prelekcja-slot:hover {
+  border-color: rgba(239, 157, 77, 0.6);
+
+  transform: translateY(-3px);
+  box-shadow: 0 6px 18px rgba(239, 157, 77, 0.3);
+}
+
+/* lista w kaflu */
+.schedule-list {
+  list-style: none;
+  padding: 0;
+  margin: 14px auto 0;
+  max-width: 28ch;
+  display: grid;
+  gap: 10px;
+  text-align: left;
+  color: #6b7280;
+  font-size: 14px;
+}
+.schedule-list li {
+  display: grid;
+  grid-template-columns: 12px 1fr;
+  column-gap: 10px;
+  align-items: start;
+}
+.schedule-list li::before {
+  content: "- ";
+  color: black;
+  font-weight: 900;
+  line-height: 1;
+  margin-top: 2px;
+}
+
+/* ========================
+   BILETY
+   ======================== */
+.tickets-grid {
+  display: grid;
+  grid-template-columns: repeat(1, 1fr);
+  gap: 10px;
+  align-items: stretch;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding-top: 50px;
+  padding-bottom: 50px;
+}
+
+.ticket-card {
+  background: var(--white);
+  border: 2px solid var(--border);
+  border-radius: 12px;
+  padding: 30px;
+  text-align: center;
+  transition:
+    border-color 0.3s ease,
+    box-shadow 0.35s ease,
+    transform 0.35s ease,
+    background 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  position: relative;
+}
+
+/* Subtelna linia u góry karty — pojawia się przy hover */
+.ticket-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--primary), var(--accent));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s ease;
+}
+
+.ticket-card:hover::before {
+  transform: scaleX(1);
+}
+
+.ticket-card:hover {
+  border-color: var(--primary);
+  box-shadow: 0 16px 48px rgba(48, 82, 117, 0.18);
+  transform: translateY(-8px);
+  background: #fffdf9;
+  z-index: 10; /* <-- dodaj tę linię */
+}
+
+/* Wyróżniony VIP card */
+.ticket-card:last-child {
+  border-color: rgba(242, 124, 7, 0.601);
+  box-shadow: 0 8px 32px rgba(239, 158, 77, 0.414);
+}
+
+.ticket-badge {
+  display: inline-block;
+  background: var(--primary);
+  color: var(--white);
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  margin-bottom: 15px;
+  text-transform: uppercase;
+  transition:
+    background 0.3s ease,
+    transform 0.3s ease;
+}
+
+.ticket-card:hover .ticket-badge {
+  background: var(--accent);
+  transform: scale(1.03);
+}
+
+.ticket-name {
+  font-size: 22px;
+  font-weight: 700;
+  text-align: left;
+  color: var(--secondary);
+  transition: color 0.3s ease;
+}
+
+.ticket-card:hover .ticket-name {
+  color: var(--accent);
+}
+
+.ticket-description {
+  font-size: 1rem;
+  color: var(--text-dark);
+  flex-grow: 1;
+  text-align: left;
+  margin: 0 auto 20px auto;
+  font-weight: 500;
+  line-height: 2.2;
+  width: 100%;
+  max-width: 42ch;
+}
+
+.ticket-description ul {
+  list-style: none;
+  padding: 0;
+  margin: 20px auto 0 auto;
+  display: grid;
+  gap: 12px;
+  max-width: 80%;
+}
+
+.ticket-description li {
+  grid-template-columns: 22px 1fr;
+  column-gap: 12px;
+  align-items: start;
+  text-align: left;
+  font-size: 14px;
+  line-height: 1.1;
+  color: var(--text-dark);
+  border-bottom: 1px solid #0f1624a4;
+  padding-bottom: 12px;
+}
+
+.feature-toggle {
+  position: relative;
+  display: block;
+  width: fit-content;
+  margin-top: 20px;
+}
+.ticket-features {
+  text-align: left;
+  font-weight: 500;
+}
+.feature-btn {
+  padding: 12px 20px;
+  background: var(--secondary);
+  color: var(--white);
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  transition:
+    background 0.25s ease,
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.feature-btn::after {
+  content: " ▾";
+  font-size: 12px;
+  opacity: 0.7;
+}
+
+.feature-toggle:hover .feature-btn {
+  background: var(--accent);
+  box-shadow: 0 6px 16px rgba(227, 105, 85, 0.3);
+}
+
+.feature-popup {
+  position: absolute;
+  bottom: 110%; /* zamiast top: 110% — wysuwa się do góry */
+  left: 0;
+  width: 720px; /* szersze — dostosuj do gustu, np. 420–520px */
+  max-width: 90vw; /* żeby nie wystawało poza ekran na mniejszych monitorach */
+  max-height: 360px;
+  overflow-y: auto;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-bottom: 3px solid var(--primary); /* akcent teraz na dole, bliżej przycisku */
+  border-radius: 10px;
+  box-shadow: 0 -18px 40px rgba(48, 82, 117, 0.22); /* cień w górę, bo popup jest nad przyciskiem */
+  padding: 18px 20px;
+  z-index: 50;
+
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(8px); /* startuje 8px niżej, żeby "wjeżdżał" do góry */
+  transition:
+    opacity 0.25s ease,
+    transform 0.25s ease,
+    visibility 0.25s;
+}
+.feature-popup-title {
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--secondary);
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+}
+.feature-toggle:hover .feature-popup {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.feature-popup::-webkit-scrollbar {
+  width: 6px;
+}
+.feature-popup::-webkit-scrollbar-thumb {
+  background: var(--primary);
+  border-radius: 10px;
+}
+
+.feature-popup ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.feature-popup li {
+  grid-template-columns: 16px 1fr;
+  column-gap: 10px;
+  align-items: start;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--text-dark);
+}
+
+.feature-popup li::before {
+  content: "— ";
+  color: black;
+  font-weight: 900;
+  line-height: 1.3;
+}
+
+.ticket-desc-title {
+  font-weight: 600;
+  margin-bottom: 8px;
+  font-size: 18px;
+  text-align: center;
+}
+
+.ticket-price {
+  margin-bottom: 20px;
+  text-align: right;
+  flex-shrink: 0;
+  white-space: nowrap;
+  align-self: flex-end;
+}
+
+.old-price {
+  font-size: 20px;
+  color: var(--text-dark);
+  text-decoration: line-through;
+}
+
+.ticket-interior {
+  display: flex;
+  direction: row;
+  justify-content: space-between;
+  gap: 100px;
+}
+
+.ticket-bebech {
+  display: flex;
+  flex-direction: column;
+}
+.opis-biletu {
+  text-align: left;
+  color: black;
+  font-size: 14px;
+  font-weight: 500;
+  margin-top: 10px;
+}
+.new-price {
+  font-size: 36px;
+  font-weight: 700;
+  color: var(--primary);
+  transition:
+    color 0.3s ease,
+    transform 0.3s ease;
+  display: inline-block;
+}
+
+.ticket-card:hover .new-price {
+  color: var(--accent);
+  transform: scale(1.05);
+}
+
+/* Przycisk kup teraz */
+.btn-buy {
+  background: linear-gradient(135deg, var(--accent) 0%, #e88a3f 100%);
+  color: var(--white);
+  border: none;
+  padding: 14px 28px;
+  font-size: 16px;
+  font-weight: 600;
+  border-radius: 8px;
+  cursor: pointer;
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    background 0.25s ease,
+    letter-spacing 0.25s ease;
+  margin-top: auto;
+  display: inline-block;
+  text-decoration: none;
+  position: relative;
+  max-width: 200px;
+  align-self: flex-end;
+  display: block;
+  width: fit-content;
+  margin-left: auto;
+}
+
+/* Shimmer efekt na przycisku */
+.btn-buy::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(
+    120deg,
+    transparent,
+    rgba(255, 255, 255, 0.28),
+    transparent
+  );
+  transition: left 0.5s ease;
+}
+
+.btn-buy:hover::after {
+  left: 150%;
+}
+
+.btn-buy:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 28px rgba(227, 105, 85, 0.4);
+  background: linear-gradient(135deg, #d4513e 0%, var(--accent) 100%);
+  letter-spacing: 0.5px;
+}
+
+.btn-buy:active {
+  transform: translateY(0);
+  box-shadow: 0 4px 12px rgba(227, 105, 85, 0.25);
+}
+
+/* ========================
+   FORMULARZ
+   ======================== */
+.form-section {
+  background: linear-gradient(135deg, var(--secondary) 0%, #1f3a4d 100%);
+  color: var(--white);
+  padding: 50px 20px;
+  margin: 40px 0;
+  border-radius: 8px;
+}
+
+.form-section h2 {
+  font-size: 32px;
+  margin-bottom: 30px;
+  text-align: center;
+}
+
+.form-wrapper {
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 500;
+  font-size: 14px;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+select {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 4px;
+  font-size: 14px;
+  font-family: inherit;
+  margin-bottom: 5px;
+}
+
+input[type="text"]::placeholder,
+input[type="email"]::placeholder,
+input[type="tel"]::placeholder {
+  color: #cccccc;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+}
+
+.btn-submit {
+  width: 100%;
+  background: var(--primary);
+  color: var(--secondary);
+  border: none;
+  padding: 16px;
+  font-size: 16px;
+  font-weight: 700;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-top: 10px;
+}
+
+.btn-submit:hover {
+  background: #e88a3f;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(239, 157, 77, 0.3);
+}
+
+/* ========================
+   BANQUET SECTION
+   ======================== */
+.banquet {
+  padding: 64px 20px;
+}
+
+.banquet__inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  text-align: left;
+}
+
+.banquet__label {
+  margin-top: 18px;
+  font-size: clamp(34px, 4.2vw, 64px);
+  line-height: 1.05;
+  font-weight: 800;
+  color: var(--secondary);
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+}
+
+.banquet__title {
+  margin-top: 100px;
+  font-size: clamp(34px, 4.2vw, 64px);
+  line-height: 1.05;
+  font-weight: 800;
+  color: var(--secondary);
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  text-align: right;
+}
+
+.banquet__title {
+  text-shadow: 0 14px 30px rgba(0, 0, 0, 0.221);
+}
+
+.banquet__label {
+  font-family:
+    "DM Sans",
+    system-ui,
+    -apple-system,
+    Segoe UI,
+    Roboto,
+    Arial,
+    sans-serif;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: color 0.4s ease;
+}
+
+.banquet__title {
+  font-family: "DM Serif Display", serif;
+  font-weight: 400;
+  text-transform: none;
+
+  transition:
+    letter-spacing 0.5s ease,
+    color 0.4s ease;
+}
+
+/* ========================
+   MISC
+   ======================== */
+.section-subtitle2 {
+  text-align: center;
+  font-size: 24px;
+  color: var(--white);
+  margin: 15px 0;
+  font-weight: 700;
+}
+
+.schedule-item::after {
+  content: "  MIEJSCE: TARGI POZNAŃSKIE";
+  color: var(--text-dark);
+  font-size: 12px;
+  font-weight: 400;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+.inne_miejsce {
+  color: rgb(162, 6, 6);
+  font-weight: 700;
+  padding-top: 15px;
+  font-size: 16px;
+  margin-top: auto;
+}
+
+.sierpien {
+  font-size: 14px;
+  color: black;
+  font-weight: 500;
+}
+
+.adresss {
+  font-size: 14px;
+  margin-top: 10px;
+}
+.day-picker {
+  margin: 16px 0;
+  text-align: left;
+}
+.day-picker-label {
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+.day-picker-options {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.day-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid rgba(0, 0, 0, 0.15);
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 14px;
+  transition:
+    border-color 0.2s,
+    background 0.2s;
+}
+.day-option:hover {
+  border-color: rgba(0, 0, 0, 0.35);
+  background: rgba(0, 0, 0, 0.03);
+}
+.day-option input[type="radio"] {
+  margin-top: 3px;
+  accent-color: #1a1a1a;
+}
+.banquet-upsell {
+  margin: 16px 0;
+  padding: 14px;
+  border: 1px dashed rgba(0, 0, 0, 0.25);
+  border-radius: 10px;
+  text-align: left;
+  background: rgba(0, 0, 0, 0.02);
+}
+.banquet-upsell-question {
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+.banquet-upsell-info {
+  font-size: 13px;
+  margin-bottom: 8px;
+}
+.banquet-upsell-desc {
+  font-size: 13px;
+  color: #444;
+  margin-bottom: 10px;
+}
+.banquet-upsell-choice {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+}
+.opis-dnia {
+  font-size: 14px;
+  margin-left: 10%;
+  color: black;
+}
+.banquet-upsell-choice input[type="checkbox"] {
+  margin-top: 3px;
+  accent-color: #1a1a1a;
+}
+.addon-line {
+  margin-top: 6px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #047857;
+}
+.addon-line .addon-total {
+  font-weight: 500;
+  color: #444;
+}
+.ticket-prawa {
+  align-self: flex-end;
+}
+@media (prefers-color-scheme: dark) {
+  .day-option {
+    border-color: rgba(255, 255, 255, 0.2);
+  }
+  .day-option:hover {
+    background: rgba(255, 255, 255, 0.05);
+    border-color: rgba(255, 255, 255, 0.4);
+  }
+  .banquet-upsell {
+    border-color: rgba(255, 255, 255, 0.25);
+    background: rgba(255, 255, 255, 0.03);
+  }
+  .banquet-upsell-desc {
+    color: #666666;
+  }
+  .addon-line .addon-total {
+    color: #ccc;
+  }
+}
+.miejsce_adress {
+  font-weight: 400;
+  font-family: "DM Serif Display", serif;
+  text-transform: none;
+  letter-spacing: 0;
+  text-align: right;
+  font-size: 32px;
+  color: var(--secondary);
+  margin-top: 20px;
+}
+
+.bankiet1 {
+  max-width: 900px;
+}
+
+.bankiet1 .banquet__label {
+  font-size: 92px;
+  text-shadow: 100px 80px 20px #ffffffb4;
+}
+
+.bankiet1 .banquet__title {
+  font-size: 92px;
+}
+
+.godzina {
+  font-size: 32px;
+}
+
+.mobile-break {
+  display: none;
+}
+
+/* ========================
+   FOOTER
+   ======================== */
+.site-footer {
+  position: relative;
+  background: #0f1624;
+  color: rgba(255, 255, 255, 0.86);
+}
+
+.site-footer .footer-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(
+      circle at 10% 20%,
+      rgba(255, 255, 255, 0.08) 0 1px,
+      transparent 1px 10px
+    ),
+    radial-gradient(
+      circle at 70% 60%,
+      rgba(255, 255, 255, 0.06) 0 1px,
+      transparent 1px 12px
+    ),
+    linear-gradient(180deg, rgba(8, 12, 20, 0), rgba(8, 12, 20, 0.55));
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.footer-container {
+  position: relative;
+  padding: 56px 20px 22px;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr 0.9fr 0.9fr;
+  gap: 20px;
+  align-items: start;
+}
+
+.footer-title {
+  color: rgba(255, 255, 255, 0.95);
+  font-size: 18px;
+  font-weight: 800;
+  margin: 0 0 14px;
+  display: inline-block;
+  padding-bottom: 10px;
+  border-bottom: 3px solid var(--primary);
+}
+
+.footer-desc {
+  margin-top: 18px;
+  max-width: 34ch;
+  font-size: 14px;
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.footer-mark {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+}
+
+.footer-cross {
+  width: 34px;
+  height: 34px;
+  position: relative;
+  flex: 0 0 34px;
+}
+
+.footer-cross::before,
+.footer-cross::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  background: rgba(255, 255, 255, 0.95);
+  transform: translate(-50%, -50%);
+  border-radius: 2px;
+}
+
+.footer-cross::before {
+  width: 22px;
+  height: 4px;
+}
+.footer-cross::after {
+  width: 4px;
+  height: 28px;
+}
+
+.footer-mark-text {
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  font-weight: 800;
+  line-height: 1.35;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.footer-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 10px;
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 14px;
+}
+
+.footer-list a {
+  color: rgba(255, 255, 255, 0.85);
+  text-decoration: none;
+  transition:
+    color 0.2s ease,
+    padding-left 0.2s ease;
+  display: inline-block;
+}
+
+.footer-list a:hover {
+  color: var(--primary);
+  text-decoration: none;
+  padding-left: 6px;
+}
+
+.footer-list--icons li {
+  display: grid;
+  grid-template-columns: 20px 1fr;
+  gap: 10px;
+  align-items: start;
+}
+
+.footer-ico {
+  color: rgba(255, 255, 255, 0.8);
+  margin-top: 2px;
+  transition: color 0.2s ease;
+}
+
+.footer-list--icons li:hover .footer-ico {
+  color: var(--primary);
+}
+
+.footer-ico--dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.55);
+  display: inline-block;
+  margin-top: 6px;
+}
+
+/* Logo organizatora — hover */
+.footer-org-card {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.92);
+  border-radius: 6px;
+  padding: 24px 36px;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.25);
+  max-width: 320px;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    background 0.3s ease;
+}
+
+.footer-org-card:hover {
+  transform: translateY(-4px) scale(1.03);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+  background: rgba(255, 255, 255, 1);
+}
+
+.footer-org-card img {
+  max-width: 210px;
+  height: auto;
+  display: block;
+}
+
+.footer-bottom {
+  margin-top: 38px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 12px;
+  text-align: center;
+}
+
+.logo_footer {
+  filter: grayscale(1) brightness(0) invert(1);
+  transition:
+    filter 0.3s ease,
+    transform 0.3s ease;
+}
+
+.logo_footer:hover {
+  filter: none;
+  transform: scale(1.05);
+}
+
+body.page-short .site-footer {
+  margin-top: 30px;
+}
+
+/* ========================
+   TOOLTIP
+   ======================== */
+.tooltip {
+  position: relative;
+}
+
+.tooltip-text {
+  position: absolute;
+  bottom: 120%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #333;
+  color: #fff;
+  padding: 8px 12px;
+  border-radius: 4px;
+  font-size: 12px;
+  white-space: normal;
+  width: 260px;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.25s ease,
+    transform 0.25s ease;
+  z-index: 10;
+  transform: translateX(-50%) translateY(6px);
+}
+
+.tooltip:hover .tooltip-text {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(-50%) translateY(0);
+}
+
+.notice-box {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  margin: 0px auto;
+  padding: 14px 16px;
+  background: #fff8e1;
+  border: 1.5px solid #f59e0b;
+  border-left: 5px solid #f59e0b;
+  border-radius: 10px;
+  color: #78350f;
+  font-size: 14px;
+  line-height: 1.55;
+  max-width: 720px;
+}
+
+.notice-box .notice-icon {
+  flex-shrink: 0;
+  font-size: 18px;
+  margin-top: 1px;
+}
+.ale {
+  text-align: center;
+  font-size: 18px;
+  color: var(--white);
+  margin: 15px 0;
+  font-weight: 700;
+}
+
+.zoba {
+  text-align: center;
+  font-size: 20px;
+  color: var(--white);
+
+  font-weight: 700;
+}
+.brfh {
+  padding: 2px 30px;
+  border-radius: 50px;
+  text-decoration: none;
+  font-family:
+    "Inter",
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    Roboto,
+    "Helvetica Neue",
+    sans-serif;
+  font-weight: 500;
+  font-size: 18px;
+  background-color: var(--primary);
+  color: var(--text-dark);
+  border: 0px;
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
+}
+.brfh:hover {
+  background-color: var(--accent);
+  color: var(--white);
+}
+.guzikhiro {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 auto;
+  margin-top: 60px;
+}
+
+.promoinfobox {
+  margin: 0 auto;
+  background-color: var(--accent);
+}
+.boxinbox {
+  max-width: 1000px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+}
+.promoinfo {
+  max-width: 70%;
+  font-size: 18px;
+  font-weight: 500;
+  padding: 100px 50px;
+  color: var(--white);
+}
+
+.trawa img {
+  /* Zmienia dowolny kolor SVG na czarny, a potem odwraca go na biały */
+  filter: brightness(0) invert(1);
+}
+
+dialog {
+  padding: 20px;
+  border: none;
+  border-radius: 8px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+
+  text-align: center;
+  margin: auto;
+}
+
+dialog::backdrop {
+  background-color: rgba(0, 0, 0, 0.5);
+}
+
+#close-modal {
+  margin-top: 15px;
+  padding: 10px 20px;
+  background-color: #007bff;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+.extend {
+  font-weight: 700;
+  margin-top: 20px;
+  font-size: 17px;
+  text-decoration: underline;
+}
+/* ========================
+   RESPONSYWNE — MOBILE
+   ======================== */
+@media (max-width: 600px) {
+  .container {
+    padding: 0 16px;
+  }
+  .prele-tel {
+    font-size: 10px;
+  }
+  dialog {
+    width: 90%;
+  }
+  .nav-btn {
+    font-size: 10px;
+  }
+  .prelegent-foto--kwadrat {
+    max-width: 93px;
+  }
+  .dtekst {
+    font-size: 12px;
+  }
+  .section {
+    padding: 32px 16px;
+    border-radius: 0;
+  }
+
+  .promo-bar {
+    padding: 10px 12px;
+    font-size: 16px;
+    line-height: 1.25;
+  }
+
+  .promo-content {
+    gap: 8px;
+  }
+
+  .promo-text {
+    min-width: 0;
+    font-size: 16px;
+    line-height: 1.35;
+  }
+
+  .timer {
+    width: 100%;
+    font-size: 14px;
+  }
+
+  .header {
+    padding: 14px 16px;
+  }
+
+  .header h1 {
+    font-size: 28px;
+    line-height: 1.1;
+  }
+
+  .header p {
+    font-size: 14px;
+  }
+
+  .logo img {
+    max-width: 180px;
+    margin: 0 auto;
+  }
+
+  .section-title {
+    font-size: 36px;
+  }
+
+  .speakers-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    justify-items: center;
+    gap: 50px;
+    margin: 40px auto 0px auto;
+  }
+  .speakers-grid > .speaker-card:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    justify-self: center;
+  }
+
+  .speaker-avatar {
+    width: 130px;
+    height: 130px;
+    font-size: 40px;
+    border-width: 2px;
+    margin-bottom: 0px;
+  }
+
+  .schedule-stripe {
+    padding: 36px 0;
+  }
+
+  .schedule-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .schedule-grid--day2 {
+    grid-template-columns: 1fr;
+  }
+
+  .schedule-card {
+    padding: 16px;
+    border-radius: 12px;
+  }
+
+  .schedule-time {
+    font-size: 22px;
+  }
+
+  .schedule-title {
+    font-size: 15px;
+  }
+
+  .schedule-desc,
+  .schedule-list {
+    max-width: none;
+  }
+
+  .schedule-card--wide {
+    grid-column: auto;
+  }
+
+  .prelekcje-grid {
+    grid-template-columns: repeat(2, 1fr);
+
+    gap: 4px;
+  }
+
+  .prelekcja-slot {
+    min-height: 50px;
+  }
+
+  .footer-mark {
+    padding-top: 50px;
+  }
+
+  .banquet__label {
+    display: grid;
+  }
+
+  .banquet__title {
+    margin-top: 40px;
+  }
+
+  .tickets-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    padding: 0 16px;
+  }
+
+  .ticket-card {
+    padding: 18px;
+  }
+
+  .ticket-name {
+    font-size: 18px;
+  }
+
+  .ticket-description {
+    line-height: 1.6;
+    max-width: none;
+  }
+
+  .ticket-description li {
+    line-height: 1.3;
+  }
+
+  .old-price {
+    font-size: 16px;
+  }
+
+  .new-price {
+    font-size: 28px;
+  }
+
+  .btn-buy {
+    width: 100%;
+    text-align: center;
+    padding: 14px 18px;
+  }
+
+  .form-section {
+    padding: 32px 16px;
+    margin: 24px 0;
+    border-radius: 0;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+
+  .banquet {
+    width: 100%;
+    padding: 40px 16px;
+    margin: 0 auto;
+  }
+
+  .banquetinner {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .banquetlabel {
+    margin-left: 0;
+    font-size: 28px;
+    text-align: left;
+  }
+
+  .banquettitle {
+    margin: 24px 0 0 0;
+    font-size: 30px;
+    text-align: left;
+  }
+  .notice-box {
+    max-width: 90%;
+  }
+  .ticket-interior {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+}
+
+@media (max-width: 360px) {
+  .promo-bar {
+    font-size: 15px;
+  }
+
+  .header h1 {
+    font-size: 24px;
+  }
+}
+
+/* Mobile footer */
+@media (max-width: 600px) {
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 26px;
+  }
+
+  .footer-org-card {
+    max-width: 260px;
+  }
+
+  .banquet__inner {
+    padding: 0 20px;
+  }
+
+  .bankiet1 .banquet__label {
+    font-size: 52px;
+  }
+
+  .godzina {
+    font-size: 26px;
+  }
+
+  .bankiet1 .banquet__title {
+    font-size: 42px;
+  }
+
+  .miejsce_adress {
+    font-size: 18px;
+    margin-top: 5px;
+  }
+
+  .mobile-break {
+    display: inline;
+  }
+
+  .banquet__title {
+    font-size: 32px;
+  }
+
+  .footer-col {
+    display: flex;
+    flex-direction: column;
+  }
+  .zoba {
+    font-size: 12px;
+  }
+  .guzikhiro {
+    margin-top: 30px;
+  }
+  .brfh {
+    text-align: center;
+  }
+  .boxinbox {
+    flex-direction: column;
+  }
+
+  .promoinfo {
+    font-size: 14px;
+    max-width: 100%;
+    padding: 40px;
+  }
+  .trawa {
+    visibility: hidden;
+    max-height: 1px;
+  }
+}
+
+/* ====== DIALOG BANKIETOWY (bilet 1) ====== */
+.banquet-modal {
+  max-width: 480px;
+  width: 92%;
+  padding: 26px 28px;
+  border: none;
+  border-radius: 14px;
+  box-shadow: 0 20px 50px rgba(48, 82, 117, 0.25);
+  text-align: left;
+}
+
+.banquet-modal::backdrop {
+  background-color: rgba(15, 22, 36, 0.55);
+}
+
+.banquet-modal .banquet-upsell-question {
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--secondary);
+  margin-bottom: 10px;
+  font-family:
+    "DM Sans",
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    Roboto,
+    sans-serif;
+}
+
+.banquet-modal .banquet-upsell-info {
+  font-size: 14px;
+  margin-bottom: 10px;
+  color: var(--text-dark);
+}
+
+.banquet-modal .banquet-upsell-info a {
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.banquet-modal .banquet-upsell-info a:hover {
+  text-decoration: underline;
+}
+
+.banquet-modal .banquet-upsell-desc {
+  font-size: 14px;
+  color: var(--text-light);
+  margin-bottom: 14px;
+  line-height: 1.6;
+}
+
+.banquet-modal .banquet-upsell-price {
+  font-size: 14px;
+  font-weight: 700;
+  color: #047857;
+  margin-bottom: 18px;
+}
+
+.banquet-modal-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.btn-banquet-yes,
+.btn-banquet-no {
+  padding: 12px 20px;
+  font-size: 15px;
+  font-weight: 600;
+  border-radius: 8px;
+  cursor: pointer;
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    background 0.25s ease;
+  border: none;
+}
+
+.btn-banquet-yes {
+  background: linear-gradient(135deg, var(--accent) 0%, #e88a3f 100%);
+  color: var(--white);
+}
+
+.btn-banquet-yes:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(227, 105, 85, 0.35);
+  background: linear-gradient(135deg, #d4513e 0%, var(--accent) 100%);
+}
+
+.btn-banquet-no {
+  background: transparent;
+  color: var(--secondary);
+  border: 1px solid rgba(48, 82, 117, 0.35);
+}
+
+.btn-banquet-no:hover {
+  background: rgba(48, 82, 117, 0.06);
+  border-color: var(--secondary);
+}
+
+/* ====== LINIA Z CHECKBOXEM POD DAY-PICKEREM ====== */
+.banquet-simple-line {
+  margin: 12px 0 0;
+  text-align: left;
+}
+
+.banquet-simple-choice {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--text-dark);
+  cursor: pointer;
+}
+
+.banquet-simple-choice input[type="checkbox"] {
+  accent-color: var(--accent);
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+}
+.opis-biletu strong,
+.ticket-features li strong,
+.t1-day1-desc strong,
+.day-option strong {
+  font-weight: 700;
+}
+
+.prelegent-foto-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.prelegent-foto {
+  width: 160px;
+  height: 160px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 4px solid var(--primary);
+  box-shadow: 0 8px 24px rgba(48, 82, 117, 0.18);
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.prelegent-foto-wrap:hover .prelegent-foto {
+  transform: scale(1.05);
+  box-shadow:
+    0 0 0 5px rgba(239, 157, 77, 0.35),
+    0 16px 40px rgba(0, 0, 0, 0.2);
+  border-color: var(--white);
+}
+
+.prelegent-podpis {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-light);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-top: 6px;
+  min-height: 34px;
+}
+.prelegent-foto--kwadrat {
+  width: 180px;
+  border-radius: 14px;
+  border: 3px solid var(--primary);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.1);
+}
+.link-kamea {
+  color: inherit;
+  font-weight: 800;
+  text-decoration: underline;
+  text-decoration-color: var(--primary);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+  transition:
+    color 0.25s ease,
+    text-decoration-color 0.25s ease;
+}
+
+.link-kamea:hover {
+  color: var(--accent);
+  text-decoration-color: var(--accent);
+}
+.kwadrat-prelekcja {
+  border: none;
+}
+
+.prelekcje-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  align-items: start; /* NOWOŚĆ: nie rozciągaj kolumn do wspólnej wysokości */
+  gap: 5px;
+  margin-top: 18px;
+  padding: 0px 20px 20px 20px;
+  justify-items: center;
+}
+
+.prelekcje-grid-d2 {
+  display: grid;
+  grid-template-columns: repeat(1, 1fr);
+  grid-template-rows: auto auto; /* oba wiersze auto, żadny nie "wchłania" luzu */
+  gap: 5px;
+  margin-top: 18px;
+  padding: 0px 20px 20px 20px;
+  justify-items: center;
+}
+
+.prelegent-podpis {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-light);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-top: 6px;
+  min-height: 34px; /* miejsce na 2 linie — wyrównuje wysokość foto-wrap */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+/* Sekcja hero z tłem zdjęcia — jeśli tło jest ustawione gdzie indziej,
+   dopisz tu tylko właściwości position/overflow, resztę pomiń */
+.hero {
+  position: relative;
+  min-height: 600px; /* dopasuj do wysokości Twojego zdjęcia */
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+/* Przyciemniający gradient nałożony na zdjęcie — od lewej (ciemniej)
+   do prawej (jaśniej), tak by tekst po lewej miał kontrast, a zdjęcie
+   po prawej zostało widoczne */
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(0, 0, 0, 0.65) 0%,
+    rgba(0, 0, 0, 0.45) 35%,
+    rgba(0, 0, 0, 0.05) 65%,
+    rgba(0, 0, 0, 0) 100%
+  );
+  z-index: 1;
+}
+
+.hero .container {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+}
+
+/* Blok tekstowy przesunięty do ok. 1/4 szerokości strony */
+.hiro {
+  max-width: 620px;
+  margin-left: 1%; /* przesuwa blok w stronę ~1/4 szerokości */
+  padding: 24px 28px;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.hiro .section-title {
+  color: #fff;
+  margin: 0;
+  /* dodatkowy kontrast na wypadek jaśniejszych partii zdjęcia */
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
+  text-align: left;
+}
+
+/* Przycisk CTA w hero — identyczny wygląd jak w navbarze,
+   ale z odstępem od tekstu */
+.hero-cta {
+  margin-top: 16px;
+  align-self: flex-start;
+}
+
+/* Responsywność — na wąskich ekranach wyśrodkuj i zmniejsz margines */
+@media (max-width: 768px) {
+  .hiro {
+    margin-left: 5%;
+    max-width: 90%;
+  }
+  .hero::before {
+    background: rgba(0, 0, 0, 0.55);
+  }
+}
+.hero {
+  background-attachment: fixed;
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  min-height: 600px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* ===================================================== */
+/* SEKCJA PATRONI - dopisz na końcu style.css              */
+/* ===================================================== */
+
+.patroni-sekcja {
+  padding: 64px 20px 72px;
+  background: var(--white);
+  border-top: 1px solid var(--border);
+}
+
+.patroni-head {
+  text-align: center;
+  margin-bottom: 36px;
+}
+
+.section-title--patroni {
+  color: var(--secondary);
+  font-size: clamp(26px, 4vw, 36px);
+  margin-top: 8px;
+}
+
+.patroni-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 40px;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.patron-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 22px 36px;
+  background: var(--light-bg);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    border-color 0.3s ease,
+    background 0.3s ease;
+}
+
+.patron-logo img {
+  max-height: 90px;
+  width: auto;
+  max-width: 220px;
+  object-fit: contain;
+
+  opacity: 0.8;
+  transition:
+    filter 0.3s ease,
+    opacity 0.3s ease,
+    transform 0.3s ease;
+}
+
+.patron-logo:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 14px 32px rgba(48, 82, 117, 0.15);
+  border-color: var(--primary);
+  background: #fffdf9;
+}
+
+.patron-logo:hover img {
+  filter: grayscale(0);
+  opacity: 1;
+  transform: scale(1.05);
+}
+
+/* RESPONSYWNE MOBILE */
+@media (max-width: 600px) {
+  .patroni-sekcja {
+    padding: 32px 16px;
+  }
+  .patroni-grid {
+    gap: 20px;
+  }
+  .patron-logo {
+    padding: 14px 22px;
+  }
+  .patron-logo img {
+    max-height: 56px;
+    max-width: 150px;
+  }
+}
+
+/* =========================================================
+   PRELEGENT — okienko ZAWSZE wycentrowane na środku ekranu
+   Ten blok ZASTĘPUJE całą starą sekcję "PRELEGENT — OKIENKO PO
+   NAJECHANIU..." (z pos-left/pos-right/pos-top/pos-bottom)
+   ORAZ dodatkowy blok .prelegent-popup{position:fixed!important...}
+   dopisany później na końcu pliku. Wklej TYLKO ten jeden blok
+   w miejscu, gdzie był stary kod.
+   ========================================================= */
+
+.prelegent-tooltip {
+  position: relative;
+  cursor: pointer;
+}
+
+.prelegent-popup {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 840px;
+  max-width: 92vw;
+  max-height: 85vh;
+  overflow-y: auto;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-bottom: 4px solid var(--primary);
+  border-radius: 12px;
+  box-shadow: 0 22px 50px rgba(48, 82, 117, 0.28);
+  padding: 28px 32px;
+  z-index: 10000;
+  text-align: left;
+  box-sizing: border-box;
+  display: none; /* pokazywane tylko przez klasę .popup-visible z main.js */
+}
+
+.prelegent-popup.popup-visible {
+  display: block;
+}
+
+.prelegent-popup-img {
+  width: 130px;
+  height: 130px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 4px solid var(--primary);
+  display: block;
+  margin: 0 auto 16px;
+  box-shadow: 0 10px 28px rgba(48, 82, 117, 0.22);
+}
+
+.prelegent-popup-name {
+  font-weight: 800;
+  font-size: 20px;
+  color: #000000;
+  text-align: center;
+  margin-bottom: 14px;
+  letter-spacing: 0.02em;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+}
+
+.prelegent-popup .prelegent-popup-desc {
+  width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box;
+  font-size: 14px;
+  line-height: 1.7;
+  color: #000000;
+  white-space: normal;
+  margin: 0;
+}
+
+.prelegent-popup p {
+  max-width: 100% !important;
+  width: 100% !important;
+}
+
+.prelegent-popup::-webkit-scrollbar {
+  width: 6px;
+}
+.prelegent-popup::-webkit-scrollbar-thumb {
+  background: var(--primary);
+  border-radius: 10px;
+}
+
+/* MOBILE — mniejsze okno, wciąż wycentrowane */
+@media (max-width: 900px) {
+  .prelegent-popup {
+    width: 320px;
+  }
+  .prelegent-popup-img {
+    width: 100px;
+    height: 100px;
+  }
+}
+.phone-widget {
+  position: fixed;
+  bottom: 20px;
+  right: 16px;
+  z-index: 9999;
+}
+
+.phone-bubble-btn {
+  background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+  color: white;
+  border: none;
+  width: 72px;
+  height: 72px;
+  border-radius: 100%;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(17, 153, 142, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  text-decoration: none;
+  position: relative;
+}
+
+.phone-bubble-btn:hover {
+  transform: scale(1.1);
+  box-shadow: 0 12px 32px rgba(17, 153, 142, 0.6);
+}
+
+.phone-bubble-btn img {
+  width: 34px;
+  height: 34px;
+  filter: brightness(0) invert(1);
+}
+
+.phone-tooltip {
+  visibility: hidden;
+  opacity: 0;
+  background-color: rgba(0, 0, 0, 0.9);
+  color: white;
+  text-align: center;
+  padding: 12px 16px;
+  border-radius: 8px;
+  position: absolute;
+  bottom: 60px;
+  right: 0;
+  width: 200px;
+  font-size: 14px;
+  line-height: 1.4;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  z-index: 10000;
+}
+
+.phone-tooltip::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  right: 18px;
+  border-width: 8px;
+  border-style: solid;
+  border-color: rgba(0, 0, 0, 0.9) transparent transparent;
+}
+
+.phone-bubble-btn:hover .phone-tooltip {
+  visibility: visible;
+  opacity: 1;
+  bottom: 65px;
+}
